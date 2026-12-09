@@ -4,19 +4,19 @@ option = {
     "notebook": 25,
     "marker": 30
 }
-available_items = "\n".join(
-    f"{key:10}: ${value}" for key, value in option.items()
-)
+
 cart = []
 total_price = 0.0
-runing = True
-while runing:
 
- while True:
-    user = input(
-        f"Available items:\n{available_items}\n"
-        "Enter your item (q to quit): "
-    ).lower()
+print("Available items:")
+print("----------------")
+for item, price in option.items():
+    print(f"{item:10}: ${price}")
+print("----------------")
+
+while True:
+    user = input(f"Enter your item you want (q to quit): "  ).lower()
+   
 
     if user == "q":
         print("Exiting the program.")
@@ -25,15 +25,16 @@ while runing:
     if user in option:
         cart.append(user)
         total_price += option[user]
-        print(f"{user} added to cart. Total price: ${total_price:.2f}")
+        print(f"{user:10} added to cart. Total price: ${total_price:.2f}")
 
     else:
         print("Item not available. Please choose a valid item name.")
 
-    if len(cart) >= 5:
+    if len(cart) >= 3:
         print("You have reached the maximum number of items in your cart.") 
-        runing = False
 
+print("-----------------")
 print("Your cart contains:", cart)
 print(f"Total price: ${total_price:.2f}")
-print("Thank you for shopping with us!")      
+print("Thank you for shopping with us!") 
+print("-----------------")     
