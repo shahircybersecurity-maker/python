@@ -1,9 +1,12 @@
 passwords={"shahir":"1234", "muttakir":"0000"}
-user=input(f"enter your password:")
+user=input("enter your password:")
 
 if user in passwords:
-
-    print(f"not found{user}")
+     
+    print("found you prossed...")     
+    
 
 else:
-    ("found you prossed...")     
+    
+    print(f"not found{user}")
+    
